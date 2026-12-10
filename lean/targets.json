@@ -32,11 +32,11 @@
         "locator": "arXiv:2506.18813v2, §9, first paragraph, p. 32, asks for a proof of the leading-two-classes conjecture for general tensor rank. §7.2, pp. 25–27, states the ordering, defines the degree in (7.19), and gives the two class contributions in (7.21) and (7.30).",
         "path": "README.md",
         "prior_credit": "Denjoe O’Connor and Sanjaye Ramgoolam give the two class contributions in §7.2 and credit Appendix B of their matrix-model paper (reference [3], arXiv:2405.13150) with the proof at rank s = 2. They ask for the general-rank proof in §9.",
-        "revision": "211af3ac019d77effd5c47d9661ab280f836a2cc",
-        "sha256": "6de96057f9bf3a5c8c2ec3c930b99b73bb55f752aecb102bde86c62feb289c0d"
+        "revision": "e1488518b0a320fc8a5b4ec41d5e689480042b60",
+        "sha256": "bd3bd3c0cb28d27b07f446b230f5158e38c8a0ad7bafc5d5791c0f0b6d432d19"
       },
       "state": "preparing",
-      "target_digest": "e27b70102a4c5d2cb94e575b8e49ca9c9939585ce6867e3ccb2e477989aca60c"
+      "target_digest": "c55bb300a6c7dc009a69b2849bd3ace32e4f7057047dd5b6f004462a95971dbd"
     }
   }
 }
