@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 2 and s = 1 are both included. Section 7.2 excludes a rank-one transition, while it still defines the rank-one degree.",
+      "clause": "domain",
+      "conclusion": "All four claims follow within this common finite-N and positive-rank domain.",
+      "definitions": "Lean uses natural numbers for N and s. The manuscript integer range with N at least two and s at least one is exactly the same domain.",
+      "dependencies": "The ordered tuple length and exponents use the natural rank. The size bound makes the natural subtraction n - 2 agree with the displayed subtraction.",
+      "hypotheses": "The target binds hn : 2 ≤ n for constructing the transposition and uses 1 ≤ s as a premise on the entire conjunction.",
+      "nonvacuity": "N = 2 and s = 1 satisfy the bounds and both named partitions exist at that pair.",
+      "quantifiers": "The outer quantifiers range over every N and s in the stated integer bounds. The four obligations share these quantifiers.",
+      "scope_and_credit": "Section 2, equation (2.1), supplies the tensor index domain and §9 asks for the leading terms at general rank. The archive specifies the exact endpoint bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For T₂ the part set is just {2}. At rank one a tuple has one position and its LCM is the selected part.",
+      "clause": "degree",
+      "conclusion": "The Lean quotient matches the weight product divided by the LCM in the first sum of (7.19). Removing repeats from the LCM input keeps its value and the product still has one factor per position.",
+      "definitions": "Nat.Partition n stores positive parts with sum n. Its toFinset gives A(p) and count a gives m_a. The numerator and quotient are rational, and the LCM of the tuple image is computed in the naturals.",
+      "dependencies": "The definition uses Fin s, the underlying multiset and its finite support and counts, and the natural Finset.lcm function before coercion to ℚ.",
+      "hypotheses": "Each indexed part is positive. The displayed formula is used for s at least one, so an indexed tuple has a positive natural LCM.",
+      "nonvacuity": "The all-ones partition has A(p) = {1}, giving a tuple even at the smallest allowed size and rank.",
+      "quantifiers": "For each p of size N, sum once over each function from the s ordered positions to the set of distinct part sizes.",
+      "scope_and_credit": "This is the first sum in the authors’ v2 equation (7.19), with their cycle-type convention in §2.1. The target formalizes the rational degree and comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the multiset contains two copies of 1 and differs from the single part 2 of the transposition.",
+      "clause": "identity_type",
+      "conclusion": "The Lean partition is exactly the identity cycle type I_N = [1^N] in the manuscript.",
+      "definitions": "The parts field Multiset.replicate n 1 gives n occurrences of the positive part 1, of total size n.",
+      "dependencies": "The constructor uses Multiset.replicate and the positivity and sum obligations of Nat.Partition.",
+      "hypotheses": "The constructor is available for every n, and the proposition uses it under n at least two.",
+      "nonvacuity": "Each allowed N has this partition, and its distinct part set is the singleton {1}.",
+      "quantifiers": "For each allowed N, the identity cycle type is fixed independently of s and of the partition quantified in the last clause.",
+      "scope_and_credit": "Section 7.2 identifies [1^N] as the first named class and equation (7.20) gives its cycle length and multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 no part of size one occurs. Equation (B.2) exhibits the resulting single 2-cycle contribution.",
+      "clause": "transposition_type",
+      "conclusion": "The constructor gives precisely T_N = [2,1^{N-2}], the second class named in both languages.",
+      "definitions": "The parts field 2 ::ₘ Multiset.replicate (n - 2) 1 contains one 2-cycle and n - 2 fixed points.",
+      "dependencies": "The constructor uses the cons and replicate operations on multisets and the Nat.Partition proofs of positivity and required total size.",
+      "hypotheses": "The bound hn : 2 ≤ n makes the multiset sum equal to n without altering the ordinary meaning of N minus two.",
+      "nonvacuity": "The transposition exists at every allowed N and its part of size two distinguishes it from I_N.",
+      "quantifiers": "For each N at least two the transposition cycle type is fixed once, for all positive s and all compared partitions.",
+      "scope_and_credit": "The class is named in §7.2 and its multiplicities are displayed in (7.22), with the N = 2 case also covered by Appendix B of v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the formula is 2^s. At s = 1 the degree is N, including the joint boundary.",
+      "clause": "identity_degree",
+      "conclusion": "Equation (7.21) has exponent N^s on the reciprocal of 1 − x. Lean asserts the degree equality to the rational power (n : ℚ) ^ s.",
+      "definitions": "For I_N the only distinct part size is one, with multiplicity N. The sole ordered tuple has natural LCM one.",
+      "dependencies": "The equality uses the identity multiset and the finite tuple degree from (7.19), specialized in (7.20)–(7.21).",
+      "hypotheses": "N is at least two and the rank s is a positive natural, as in the common hypotheses.",
+      "nonvacuity": "The all-ones partition is an actual inhabitant at all allowed sizes and its tuple has a positive weight.",
+      "quantifiers": "The identity degree equality is universal over all allowed N and all allowed s as the first conjunct.",
+      "scope_and_credit": "O’Connor and Ramgoolam already give this identity-class contribution in v2 §7.2. The frozen conjecture includes its degree explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the all-ones term is 0^s = 0 and the degree is 2^(s−1), in agreement with (B.2). At s = 1 the degree is N − 1.",
+      "clause": "transposition_degree",
+      "conclusion": "Adding the two pole exponents recorded in (7.30), (N − 2)^s and (N^s − (N − 2)^s)/2, gives the equality with (N^s + (N − 2)^s)/2.",
+      "definitions": "The transposition has one part 2 and N − 2 parts 1. Equation (7.30) has factors in 1 − x and 1 − x², each contributing its exponent to the order at x = 1.",
+      "dependencies": "The target uses the transposition multiset, the (7.19) degree and rational division by the positive constant two.",
+      "hypotheses": "N at least two permits the natural subtraction before coercion to ℚ. The power uses s at least one.",
+      "nonvacuity": "The class is present for all allowed N, including at N = 2 where its single tuple uses only the part 2.",
+      "quantifiers": "The transposition degree equality applies to each allowed N and s as the second conjunct.",
+      "scope_and_credit": "This degree is the consequence of the class contribution recorded by the authors in v2 equation (7.30), p. 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 and s = 1 this reads 1 < 2. Rank zero is outside the positive-rank scope.",
+      "clause": "transposition_lt_identity",
+      "conclusion": "The direction is D_s(T_N) < D_s(I_N), exactly the direction following the equality in the manuscript display.",
+      "definitions": "Both sides use the same rank and degree evaluated at the two named cycle types of S_N.",
+      "dependencies": "This comparison is consistent with both exact degrees. The strict inequality is an explicit conjunct of the frozen target.",
+      "hypotheses": "The common bounds ensure that the two classes exist and that positive powers compare the bases 0 ≤ N − 2 < N strictly.",
+      "nonvacuity": "Both compared partitions exist and are distinct at every allowed size, including the endpoint N = 2.",
+      "quantifiers": "The third conjunct compares the named classes for every N at least two and every positive s.",
+      "scope_and_credit": "The direction is the identity-then-transposition ordering in §7.2. Both class contributions are already supplied there by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no other partition at N = 2, so this last conjunct is vacuous there. The partition [3] meets both exclusions at N = 3.",
+      "clause": "other_lt_transposition",
+      "conclusion": "The conclusion is strictly D_s(p) < D_s(T_N) for every such p, giving the unique second class in the fixed-N degree ordering.",
+      "definitions": "The two implications exclude equality with either named partition. The right side is the transposition degree at the same n and s.",
+      "dependencies": "The comparison uses equality of Nat.Partition values and the same first-sum degree formula for all partitions.",
+      "hypotheses": "The premise p ≠ I_N and the premise p ≠ T_N apply together, with the same outer bounds on n and s.",
+      "nonvacuity": "For example, p = [3], N = 3 and s = 1 satisfy the hypotheses of the last comparison. This verifies that the quantified comparison has eligible instances.",
+      "quantifiers": "The final conjunct quantifies over every p : Nat.Partition n at each fixed allowed n and s.",
+      "scope_and_credit": "Section 7.2 announces the top two classes and §9 explicitly requests a proof for general s. The authors credit the rank-two case to Appendix B of their matrix-model paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d15f1d23c4fcdfa51e1304b20d75f6a18806ba2112579c8fb65f1bbc953a1dd9",
+  "repository": "lean4human/L4H-20261210-024457-1992-OConnorRamgoolamTensorHighTemperatureLeadingClasses",
+  "reviewer_operation": "site-review-U7TEIbjmrq91RCo-U2UAFj3iPCBmLoGe3S0Dz-wiG_o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen mathematical content is the common positive-rank domain, the degree definition, the two class constructors, the two exact values and the two strict comparisons. The eight rows anchor each part to the frozen README and Lean bytes. The v2 paper specifies the class ordering on p. 25, the degree in (7.19), and the two contributions in (7.21) and (7.30). Section 9 p. 32 names the same general-rank problem and credits the earlier rank-two proof. The corresponding ordered degree comparison covers every other partition. The fixed upstream declaration proves precisely these four conjuncts on this domain.",
+  "source_digest": "bd3bd3c0cb28d27b07f446b230f5158e38c8a0ad7bafc5d5791c0f0b6d432d19",
+  "target_id": "proposition"
+}
