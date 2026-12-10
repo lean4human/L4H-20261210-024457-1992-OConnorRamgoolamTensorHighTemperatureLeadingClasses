@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 2 makes the transposition well-defined. Rank s = 1 remains included in the degree assertion, while rank zero lies outside the hypotheses.",
+      "clause": "parameters-and-partitions",
+      "conclusion": "The quantifiers govern all four conjuncts, with the comparison over every partition at the same N and s.",
+      "definitions": "Nat.Partition n encodes a multiset of positive natural parts summing to n. Its finite support and part counts are the stated A(p) and m_a.",
+      "dependencies": "The meaning of Nat.Partition and its multiset fields is supplied by Mathlib. Section 2.1 describes the same positive cycle lengths and multiplicities.",
+      "hypotheses": "The bounds 2 ≤ n and 1 ≤ s are explicit. Integers satisfying them are exactly the corresponding natural numbers in the manuscript.",
+      "nonvacuity": "N = 2 and s = 1 are admissible, and positive higher ranks and larger N are also in the quantified domain.",
+      "quantifiers": "The leading-class assertion quantifies over every integer N at least two and every positive integral rank s, with partitions of that same N.",
+      "scope_and_credit": "O’Connor and Ramgoolam give the general-rank conjecture in Section 9. The bounds express the domain of the two cycle types.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the transposition consists solely of the part two. The identity consists of two ones, so the two cycle types remain distinct.",
+      "clause": "two-cycle-types",
+      "conclusion": "The two definitions identify the precise partitions on both sides of the subsequent degree formulae and strict comparisons.",
+      "definitions": "The identity constructor uses Multiset.replicate n 1. The transposition constructor uses one two followed by n − 2 ones, exactly the displayed cycle types.",
+      "dependencies": "The two constructors supply proofs of positive parts and correct sums. These are the cycle types stated in Section 7.2 and equations (7.20) and (7.22).",
+      "hypotheses": "The proof parameter hn : 2 ≤ n ensures that natural subtraction agrees with the integer difference N−2 and that the parts sum to N.",
+      "nonvacuity": "Every n ≥ 2 has both of these partitions and each has strictly positive parts with exactly the required sum.",
+      "quantifiers": "For every admissible N, the symbols identify two specific partitions of N independently of the tensor rank.",
+      "scope_and_credit": "The class names and order are those of the original authors. The formalisation uses the underlying cycle partition, which determines the class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If s = 1 the LCM is the sole positive selected part. If N = 2 and p is the transposition, its support is the singleton {2}.",
+      "clause": "degree",
+      "conclusion": "The rational degree definition is exactly the first sum of PDF equation (7.19), with numerator product of the values times multiplicities and denominator their LCM.",
+      "definitions": "p.parts.toFinset supplies A(p), p.parts.count supplies m_a, and image removes repeated entries only when computing the LCM, which is invariant under repetition.",
+      "dependencies": "Section 2.1 and equation (2.9) give the product with indices in {1,…,K}. Section 7.2 equation (7.19) gives its degree. The finite sum, product, counts and LCM are Mathlib operations.",
+      "hypotheses": "Nat.Partition guarantees positive part sizes, and s ≥ 1 ensures nonempty tuples. Their natural LCM is positive, so rational division has a nonzero denominator.",
+      "nonvacuity": "For N ≥ 2 the partition has positive sum and hence a nonempty support. Constant positive-rank tuples exist, and their denominators are well-defined.",
+      "quantifiers": "The sum ranges over every function from Fin s into the support of the partition, so the s positions are ordered and choices may repeat.",
+      "scope_and_credit": "The definition is the original authors’ pole degree. The frozen target proves the discrete degree comparison, with the alternative inclusion-exclusion expression and analytic partition functions outside its scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2, s = 1 the degree is 2, and at every positive rank the single support value remains 1.",
+      "clause": "identity-degree",
+      "conclusion": "The required equality gives N^s as the degree, exactly the pole exponent of the identity term in equation (7.21).",
+      "definitions": "The support of the identity partition is {1}; its multiplicity of 1 equals n. The sole tuple has denominator 1 and each numerator factor is n.",
+      "dependencies": "The equality uses the degree definition and identity constructor. In the paper equation (7.20) specifies the multiplicity and (7.21) gives the contribution.",
+      "hypotheses": "The identity is defined for natural n. The shared lower bounds imply that the all-ones partition has nonempty support and positive rank.",
+      "nonvacuity": "The identity constructor supplies a concrete partition for all allowed n and the corresponding tuple sum is defined at every allowed s.",
+      "quantifiers": "For every n ≥ 2 and s ≥ 1, the first conjunct is an equality for the identity partition at the specified n and s.",
+      "scope_and_credit": "This exact value is already provided by O’Connor and Ramgoolam’s Section 7.2 and is included in the frozen assertion together with the open comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the all-ones contribution vanishes for positive s, giving transposition degree 2^s/2, strictly below 2^s. Rank one remains admissible.",
+      "clause": "transposition-degree-and-comparison",
+      "conclusion": "The first expression is the sum of the two pole exponents in (7.30), namely (N−2)^s plus (N^s−(N−2)^s)/2. The comparison is strictly in the stated direction.",
+      "definitions": "The transposition consists of a two of multiplicity one and n−2 ones. The cast of natural n−2 into ℚ agrees with the manuscript because n ≥ 2.",
+      "dependencies": "Equations (7.22) through (7.30) supply the transposition contribution. The strict upper comparison follows from N−2 < N and s ≥ 1, consistent with the leading order in Section 7.2.",
+      "hypotheses": "The only shared hypotheses are n ≥ 2 and integral rank s ≥ 1. No assumption concerning a third partition is needed for these two conjuncts.",
+      "nonvacuity": "Both partitions exist and are distinct at every n ≥ 2. The transposition formula and strict inequality therefore have content even at N = 2.",
+      "quantifiers": "Both the exact transposition degree and the strict comparison with the identity hold for every admissible n and s before selecting any other partition.",
+      "scope_and_credit": "The explicit contribution belongs to the paper’s authors. The target adds its strict degree ordering as part of their general-rank leading-class conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 there are precisely two partitions, so the last implication has no eligible third partition. The preceding three conjuncts are still substantive.",
+      "clause": "all-other-partitions",
+      "conclusion": "The last conjunct gives a strict degree inequality for every remaining partition, ensuring the transposition is uniquely second and the identity uniquely first.",
+      "definitions": "The two exclusions compare partitions themselves, equivalently their multisets of cycle lengths. They exclude precisely the identity and the transposition classes.",
+      "dependencies": "The ordering is the discrete degree comparison conjectured in Section 7.2 and explicitly requested for general rank in Section 9. Its function and partition definitions match the preceding clauses.",
+      "hypotheses": "Both inequalities of partitions are explicit implication premises, with the parameter hypotheses n ≥ 2 and s ≥ 1 inherited from the whole target.",
+      "nonvacuity": "At N = 3 the partition [3] is distinct from [1,1,1] and [2,1] and thus instantiates the inequality at each positive rank.",
+      "quantifiers": "The final conjunct universally quantifies over every partition of the fixed n under the same shared n and s bounds.",
+      "scope_and_credit": "The original authors conjecture this general-rank ordering and report a prior rank-two proof in Appendix B of their reference [3]. The fixed TrureTuring result supplies the formal general-rank proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "34c61546f67522d22783b97dc2eb97341d887d166a013acad6a615d6efebb2a6",
+  "repository": "lean4human/L4H-20261210-024457-1992-OConnorRamgoolamTensorHighTemperatureLeadingClasses",
+  "reviewer_operation": "site-review-MZikuGPz20H9-ecBIP-E_U01oRM_jCyaMs4S2vF43j8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript defines the whole rational degree sum and both named classes, fixes the common natural-number bounds, states the two exact values and the strict comparison of these classes, and requires the transposition to exceed every other partition. Six anchored clauses account for these definitions, hypotheses and all four conclusions. The corresponding original paper passages are Section 2.1, equations (2.9), (7.19), (7.21) and (7.30), the opening of Section 7.2 and the explicit general-rank request in Section 9. Both translations have the same mathematical content.",
+  "source_digest": "6de96057f9bf3a5c8c2ec3c930b99b73bb55f752aecb102bde86c62feb289c0d",
+  "target_id": "proposition"
+}
