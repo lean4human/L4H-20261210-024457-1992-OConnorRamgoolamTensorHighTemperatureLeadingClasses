@@ -33,3 +33,24 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$
     
     The sum runs over ordered tuples whose entries may repeat. The least common multiple is taken in the positive integers.
+
+## Source attribution
+
+Authors: Denjoe O’Connor, Sanjaye Ramgoolam
+
+Location: arXiv:2506.18813v2, §9, first paragraph, p. 32, asks for a proof of the leading-two-classes conjecture for general tensor rank. §7.2, pp. 25–27, states the ordering, defines the degree in (7.19), and gives the two class contributions in (7.21) and (7.30).
+
+Denjoe O’Connor and Sanjaye Ramgoolam give the two class contributions in §7.2 and credit Appendix B of their matrix-model paper (reference [3], arXiv:2405.13150) with the proof at rank s = 2. They ask for the general-rank proof in §9.
+
+Previous manuscript commit: `211af3ac019d77effd5c47d9661ab280f836a2cc`
+
+## 中文题面
+
+令 $I_N=[1^N]$ 和 $T_N=[2,1^{N-2}]$ 分别为恒等置换和换位的循环类型。证明对每个 $N\ge 2$ 和 $s\ge 1$，
+
+$$
+D_s(I_N)=N^s,\qquad
+D_s(T_N)=\frac{N^s+(N-2)^s}{2}<D_s(I_N).
+$$
+
+再证明对 $N$ 的每个满足 $p\ne I_N$ 且 $p\ne T_N$ 的分拆 $p$，都有 $D_s(p)<D_s(T_N)$。

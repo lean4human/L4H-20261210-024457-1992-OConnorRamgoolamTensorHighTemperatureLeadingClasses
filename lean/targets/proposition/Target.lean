@@ -17,7 +17,7 @@ def TensorHighTemperature.identity (n : ℕ) : Nat.Partition n where
     intro a ha
     simpa only [(Multiset.mem_replicate.mp ha).2] using (by decide : 0 < (1 : ℕ))
   parts_sum := by
-    simp only [Multiset.sum_replicate, nsmul_eq_mul, mul_one]
+    simp only [Multiset.sum_replicate, nsmul_eq_mul, mul_one, Nat.cast_id]
 
 /-- The partition with one part of size two and n - 2 ones. -/
 def TensorHighTemperature.transposition (n : ℕ) (hn : 2 ≤ n) : Nat.Partition n where
@@ -28,7 +28,7 @@ def TensorHighTemperature.transposition (n : ℕ) (hn : 2 ≤ n) : Nat.Partition
     · simpa only [heq] using (by decide : 0 < (2 : ℕ))
     · simpa only [(Multiset.mem_replicate.mp hmem).2] using (by decide : 0 < (1 : ℕ))
   parts_sum := by
-    simp only [Multiset.sum_cons, Multiset.sum_replicate, nsmul_eq_mul, mul_one]
+    simp only [Multiset.sum_cons, Multiset.sum_replicate, nsmul_eq_mul, mul_one, Nat.cast_id]
     omega
 
 /-- The exact degrees and strict ordering of the two leading classes. -/
