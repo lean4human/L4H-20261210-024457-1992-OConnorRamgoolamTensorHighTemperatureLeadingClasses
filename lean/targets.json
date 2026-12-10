@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024457-1992-OConnorRamgoolamTensorHighTemperatureLeadingClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $I_N=[1^N]$ and $T_N=[2,1^{N-2}]$, the cycle types of the identity and a transposition. Prove that for every $N\\ge 2$ and $s\\ge 1$,\n\n$$\nD_s(I_N)=N^s,\\qquad\nD_s(T_N)=\\frac{N^s+(N-2)^s}{2}<D_s(I_N).\n$$\n\nProve also that every partition $p$ of $N$ with $p\\ne I_N$ and $p\\ne T_N$ satisfies $D_s(p)<D_s(T_N)$.",
+          "title": "O’Connor–Ramgoolam conjecture on the two leading high-temperature classes in tensor quantum mechanics",
+          "value": "The degree measures the pole order of a conjugacy-class contribution as the Boltzmann factor tends to one. Its two highest values determine the leading classes used in the paper’s high-temperature expansion."
+        },
+        "zh": {
+          "statement": "令 $I_N=[1^N]$ 和 $T_N=[2,1^{N-2}]$ 分别为恒等置换和换位的循环类型。证明对每个 $N\\ge 2$ 和 $s\\ge 1$，\n\n$$\nD_s(I_N)=N^s,\\qquad\nD_s(T_N)=\\frac{N^s+(N-2)^s}{2}<D_s(I_N).\n$$\n\n再证明对 $N$ 的每个满足 $p\\ne I_N$ 且 $p\\ne T_N$ 的分拆 $p$，都有 $D_s(p)<D_s(T_N)$。",
+          "title": "O’Connor–Ramgoolam 张量量子力学高温极限的前两共轭类猜想",
+          "value": "度数刻画玻尔兹曼因子趋于一时各共轭类贡献的极点阶数。两个最高的度数确定了论文高温展开所用的前两类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Denjoe O’Connor",
+          "Sanjaye Ramgoolam"
+        ],
+        "locator": "arXiv:2506.18813v2, §9, first paragraph, p. 32, asks for a proof of the leading-two-classes conjecture for general tensor rank. §7.2, pp. 25–27, states the ordering, defines the degree in (7.19), and gives the two class contributions in (7.21) and (7.30).",
+        "path": "README.md",
+        "prior_credit": "Denjoe O’Connor and Sanjaye Ramgoolam give the two class contributions in §7.2 and credit Appendix B of their matrix-model paper (reference [3], arXiv:2405.13150) with the proof at rank s = 2. They ask for the general-rank proof in §9.",
+        "revision": "211af3ac019d77effd5c47d9661ab280f836a2cc",
+        "sha256": "6de96057f9bf3a5c8c2ec3c930b99b73bb55f752aecb102bde86c62feb289c0d"
+      },
+      "state": "preparing",
+      "target_digest": "e27b70102a4c5d2cb94e575b8e49ca9c9939585ce6867e3ccb2e477989aca60c"
+    }
+  }
 }
