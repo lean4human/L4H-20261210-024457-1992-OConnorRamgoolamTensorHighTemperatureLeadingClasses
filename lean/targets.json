@@ -24,6 +24,30 @@
           "value": "度数刻画玻尔兹曼因子趋于一时各共轭类贡献的极点阶数。两个最高的度数确定了论文高温展开所用的前两类。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 2 has only the two specified classes, whose strict comparison remains required. At s = 1 the stated degree is meaningful and the same ranking is requested, independently of the paper’s transition exception at rank one.",
+        "correspondence": {
+          "conclusion": "Equations (7.21) and (7.30) give the identity and transposition pole orders. The formal proposition states both values, the strict inequality between them and the universal strict inequality for all other classes.",
+          "correspondence": "The four conjuncts of wishpool_target_prop match the full English and Chinese statements. The degree, identity and transposition helper definitions match the respective mathematics in the assumptions and cycle-type descriptions.",
+          "definitions": "Section 2.1 and the first sum of (7.19), p. 26, use positive part sizes and multiplicities of a partition of N, independently chosen at every rank position, with a least common multiple denominator. The Lean definition duplicates this finite rational sum.",
+          "hypotheses": "The manuscript assumes integers N ≥ 2 and s ≥ 1. These are exactly natural numbers with the displayed bounds. Nat.Partition n carries the positive-parts and sum conditions.",
+          "reviewer": "site-review-MZikuGPz20H9-ecBIP-E_U01oRM_jCyaMs4S2vF43j8",
+          "scope": "The source asks for the general-rank degree ordering. The frozen target covers this discrete assertion at fixed N and s. The critical Boltzmann factor, omitted-class estimates, refined models and other future directions are separate questions.",
+          "source_statement": "In Section 7.2, p. 25, the conjectured leading class is the identity [1^N] followed by the transposition [2,1^(N−2)]. Section 9, p. 32, explicitly requests a proof for general s. The frozen manuscript expresses this in degrees."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the finite sum and the two partitions locally. The source review uses the fixed paper v2 and the actual frozen README and Target. The candidate solution separately cites the fixed TrureTuring declaration.",
+        "domains": "All n, s and partition part sizes are natural numbers, with n ≥ 2 and s ≥ 1. The degree and equality/ordering are in ℚ, which matches the displayed rational finite sum.",
+        "evidence": {
+          "audit_sha256": "a4e0eb89689e1a3869e686715a66af82ebb7a3d25a038e3bf843dde3f6db530e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "34c61546f67522d22783b97dc2eb97341d887d166a013acad6a615d6efebb2a6"
+        },
+        "nonvacuity": "The bounds admit n = 2 and s = 1 and the two named partitions exist for every admissible n. At n = 3 the class [3] tests the final conjunct.",
+        "preparer": "site-publication-211af3ac019d77effd5c47d9661ab280f836a2cc",
+        "reviewer": "site-review-MZikuGPz20H9-ecBIP-E_U01oRM_jCyaMs4S2vF43j8",
+        "source_sha256": "6de96057f9bf3a5c8c2ec3c930b99b73bb55f752aecb102bde86c62feb289c0d",
+        "target_digest": "e27b70102a4c5d2cb94e575b8e49ca9c9939585ce6867e3ccb2e477989aca60c"
+      },
       "source": {
         "authors": [
           "Denjoe O’Connor",
@@ -35,7 +59,7 @@
         "revision": "211af3ac019d77effd5c47d9661ab280f836a2cc",
         "sha256": "6de96057f9bf3a5c8c2ec3c930b99b73bb55f752aecb102bde86c62feb289c0d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e27b70102a4c5d2cb94e575b8e49ca9c9939585ce6867e3ccb2e477989aca60c"
     }
   }
