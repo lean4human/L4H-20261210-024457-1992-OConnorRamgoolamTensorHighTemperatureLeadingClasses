@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 2$ and $s\\ge 1$ be integers.",
+      "id": "domain",
+      "lean_fragment": "  ∀ (n : ℕ) (hn : 2 ≤ n) (s : ℕ), 1 ≤ s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N\\ge 2$ and $s\\ge 1$ be integers. For a partition $p$ of $N$ into positive integers, let $A(p)$ be its set of distinct part sizes and $m_a$ the multiplicity of size $a$. Define the rational degree by\n\n$$\nD_s(p)=\\sum_{(a_1,\\ldots,a_s)\\in A(p)^s}\n\\frac{\\prod_{j=1}^{s} a_j m_{a_j}}{\\operatorname{lcm}(a_1,\\ldots,a_s)}.\n$$\n\nThe sum runs over ordered tuples whose entries may repeat. The least common multiple is taken in the positive integers.",
+      "id": "degree",
+      "lean_fragment": "noncomputable def TensorHighTemperature.degree (s : ℕ) {n : ℕ}\n    (p : Nat.Partition n) : ℚ :=\n  ∑ t : Fin s → p.parts.toFinset,\n    (∏ j, ((t j : ℕ) * p.parts.count (t j : ℕ) : ℚ)) /\n      ((Finset.lcm (Finset.univ.image (fun j => (t j : ℕ))) id : ℕ) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $I_N=[1^N]$ and $T_N=[2,1^{N-2}]$, the cycle types of the identity and a transposition. Prove that for every $N\\ge 2$ and $s\\ge 1$,",
+      "id": "identity_type",
+      "lean_fragment": "def TensorHighTemperature.identity (n : ℕ) : Nat.Partition n where\n  parts := Multiset.replicate n 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $I_N=[1^N]$ and $T_N=[2,1^{N-2}]$, the cycle types of the identity and a transposition. Prove that for every $N\\ge 2$ and $s\\ge 1$,",
+      "id": "transposition_type",
+      "lean_fragment": "def TensorHighTemperature.transposition (n : ℕ) (hn : 2 ≤ n) : Nat.Partition n where\n  parts := 2 ::ₘ Multiset.replicate (n - 2) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD_s(I_N)=N^s,\\qquad\nD_s(T_N)=\\frac{N^s+(N-2)^s}{2}<D_s(I_N).\n$$",
+      "id": "identity_degree",
+      "lean_fragment": "    TensorHighTemperature.degree s (TensorHighTemperature.identity n) = (n : ℚ) ^ s ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD_s(I_N)=N^s,\\qquad\nD_s(T_N)=\\frac{N^s+(N-2)^s}{2}<D_s(I_N).\n$$",
+      "id": "transposition_degree",
+      "lean_fragment": "    TensorHighTemperature.degree s (TensorHighTemperature.transposition n hn) =\n      ((n : ℚ) ^ s + ((n - 2 : ℕ) : ℚ) ^ s) / 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD_s(I_N)=N^s,\\qquad\nD_s(T_N)=\\frac{N^s+(N-2)^s}{2}<D_s(I_N).\n$$",
+      "id": "transposition_lt_identity",
+      "lean_fragment": "    TensorHighTemperature.degree s (TensorHighTemperature.transposition n hn) <\n      TensorHighTemperature.degree s (TensorHighTemperature.identity n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also that every partition $p$ of $N$ with $p\\ne I_N$ and $p\\ne T_N$ satisfies $D_s(p)<D_s(T_N)$.",
+      "id": "other_lt_transposition",
+      "lean_fragment": "    ∀ p : Nat.Partition n,\n      p ≠ TensorHighTemperature.identity n → p ≠ TensorHighTemperature.transposition n hn →\n      TensorHighTemperature.degree s p <\n        TensorHighTemperature.degree s (TensorHighTemperature.transposition n hn)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e1488518b0a320fc8a5b4ec41d5e689480042b60",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition fixes the rational degree on positive-part partitions, states the exact identity and transposition degrees, and requires both strict comparisons for every allowed size and positive rank.",
+      "credit": "Denjoe O’Connor and Sanjaye Ramgoolam give the two class contributions in v2 §7.2 and ask for the general-rank leading-two proof in §9. They credit Appendix B of their matrix-model paper for rank two. The independent formal proof is TrureTuring’s fixed result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The degree in the first sum of (7.19) measures the pole order of each class contribution as the Boltzmann factor approaches one. Identifying the two largest degrees at fixed size supplies the class ordering used in the paper’s high-temperature expansion.",
+      "statement": "Set $I_N=[1^N]$ and $T_N=[2,1^{N-2}]$, the cycle types of the identity and a transposition. Prove that for every $N\\ge 2$ and $s\\ge 1$,\n\n$$\nD_s(I_N)=N^s,\\qquad\nD_s(T_N)=\\frac{N^s+(N-2)^s}{2}<D_s(I_N).\n$$\n\nProve also that every partition $p$ of $N$ with $p\\ne I_N$ and $p\\ne T_N$ satisfies $D_s(p)<D_s(T_N)$.",
+      "title": "O’Connor–Ramgoolam conjecture on the two leading high-temperature classes in tensor quantum mechanics"
+    },
+    "zh": {
+      "contribution": "冻结命题用正整数分拆定义有理数值的度数，给出恒等类与换位类的两个确切度数，并要求在所有允许的规模和正阶数上满足两个严格比较。",
+      "credit": "Denjoe O’Connor 与 Sanjaye Ramgoolam 在 v2 第 7.2 节给出两类贡献，在第 9 节请求一般阶数的证明，并把二阶情形归于他们矩阵模型论文的附录 B。TrureTuring 的形式证明由固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中的 result 提供。",
+      "motivation": "式（7.19）的第一个求和给出玻尔兹曼因子趋于一时各共轭类贡献的极点阶数。固定规模后识别度数最高的两个共轭类，可确定论文高温展开所用的前两类。",
+      "statement": "令 $I_N=[1^N]$ 和 $T_N=[2,1^{N-2}]$ 分别为恒等置换和换位的循环类型。证明对每个 $N\\ge 2$ 和 $s\\ge 1$，\n\n$$\nD_s(I_N)=N^s,\\qquad\nD_s(T_N)=\\frac{N^s+(N-2)^s}{2}<D_s(I_N).\n$$\n\n再证明对 $N$ 的每个满足 $p\\ne I_N$ 且 $p\\ne T_N$ 的分拆 $p$，都有 $D_s(p)<D_s(T_N)$。",
+      "title": "O’Connor–Ramgoolam 张量量子力学高温极限的前两共轭类猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024457-1992-OConnorRamgoolamTensorHighTemperatureLeadingClasses",
+  "review_scope": {
+    "boundary_cases": "T₂ is the singleton part 2 and rank one is included. Only the final comparison has an empty eligible partition set at N = 2. Formula (B.2) corroborates the two classes at this size.",
+    "correspondence": {
+      "conclusion": "The target asserts the two degrees from (7.21) and (7.30), the strict transposition-below-identity inequality, and the strict inequality from every other class to the transposition.",
+      "correspondence": "The audit anchors the parameter bounds, degree, two partition constructors, and four conjuncts to exact frozen README and Target substrings. Both decoded statements and assumptions use the same symbols and formulas.",
+      "definitions": "Section 2.1 uses the positive distinct part sizes with multiplicities. The first sum of (7.19) uses ordered choices with repetition, multiplicity weights and a natural LCM denominator. Lean expresses this as functions into the partition support.",
+      "hypotheses": "The statement and assumptions in both languages require integer N at least two and integer s at least one. The Lean natural bounds select the same domain, with both exclusions on the universally quantified comparison partition.",
+      "reviewer": "site-review-U7TEIbjmrq91RCo-U2UAFj3iPCBmLoGe3S0Dz-wiG_o",
+      "scope": "The exact scope is the comparison of class degrees in S_N at fixed finite N and positive rank. Refined models, stabilization, graph enumeration, large-x exponents, and the large-N transition are separate topics.",
+      "source_statement": "arXiv:2506.18813v2 §7.2 p. 25 names the identity and transposition in that order, and §9 p. 32 first paragraph explicitly asks for a general-rank proof of the leading-two conjecture."
+    },
+    "dependencies": "The frozen target uses Mathlib’s finite tuples, multisets, natural partitions, natural LCM and rational arithmetic. The solution wrapper invokes the fixed external theorem after identifying the two multisets of parts.",
+    "domains": "N and s are naturals subject to their explicit lower bounds. Partitions have positive natural parts totaling N. Degree arithmetic and comparisons occur in ℚ.",
+    "nonvacuity": "At N = 2 and s = 1 both named classes exist. At N = 3 the partition [3] satisfies both exclusions, so the last condition has instances.",
+    "preparer": "site-publication-e1488518b0a320fc8a5b4ec41d5e689480042b60",
+    "reviewer": "site-review-U7TEIbjmrq91RCo-U2UAFj3iPCBmLoGe3S0Dz-wiG_o",
+    "source_sha256": "bd3bd3c0cb28d27b07f446b230f5158e38c8a0ad7bafc5d5791c0f0b6d432d19",
+    "target_digest": "c55bb300a6c7dc009a69b2849bd3ace32e4f7057047dd5b6f004462a95971dbd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Denjoe O’Connor",
+      "Sanjaye Ramgoolam"
+    ],
+    "locator": "arXiv:2506.18813v2, §9, first paragraph, p. 32, asks for a proof of the leading-two-classes conjecture for general tensor rank. §7.2, pp. 25–27, states the ordering, defines the degree in (7.19), and gives the two class contributions in (7.21) and (7.30).",
+    "path": "README.md",
+    "prior_credit": "Denjoe O’Connor and Sanjaye Ramgoolam give the two class contributions in §7.2 and credit Appendix B of their matrix-model paper (reference [3], arXiv:2405.13150) with the proof at rank s = 2. They ask for the general-rank proof in §9.",
+    "revision": "e1488518b0a320fc8a5b4ec41d5e689480042b60",
+    "sha256": "bd3bd3c0cb28d27b07f446b230f5158e38c8a0ad7bafc5d5791c0f0b6d432d19"
+  },
+  "source_digest": "bd3bd3c0cb28d27b07f446b230f5158e38c8a0ad7bafc5d5791c0f0b6d432d19",
+  "sources": {
+    "README.md": {
+      "sha256": "bd3bd3c0cb28d27b07f446b230f5158e38c8a0ad7bafc5d5791c0f0b6d432d19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\n/-- The degree from the first sum in (7.19) of arXiv:2506.18813v2. -/\nnoncomputable def TensorHighTemperature.degree (s : ℕ) {n : ℕ}\n    (p : Nat.Partition n) : ℚ :=\n  ∑ t : Fin s → p.parts.toFinset,\n    (∏ j, ((t j : ℕ) * p.parts.count (t j : ℕ) : ℚ)) /\n      ((Finset.lcm (Finset.univ.image (fun j => (t j : ℕ))) id : ℕ) : ℚ)\n\n/-- The partition of n into ones. -/\ndef TensorHighTemperature.identity (n : ℕ) : Nat.Partition n where\n  parts := Multiset.replicate n 1\n  parts_pos := by\n    intro a ha\n    simpa only [(Multiset.mem_replicate.mp ha).2] using (by decide : 0 < (1 : ℕ))\n  parts_sum := by\n    simp only [Multiset.sum_replicate, nsmul_eq_mul, mul_one, Nat.cast_id]\n\n/-- The partition with one part of size two and n - 2 ones. -/\ndef TensorHighTemperature.transposition (n : ℕ) (hn : 2 ≤ n) : Nat.Partition n where\n  parts := 2 ::ₘ Multiset.replicate (n - 2) 1\n  parts_pos := by\n    intro a ha\n    rcases Multiset.mem_cons.mp ha with heq | hmem\n    · simpa only [heq] using (by decide : 0 < (2 : ℕ))\n    · simpa only [(Multiset.mem_replicate.mp hmem).2] using (by decide : 0 < (1 : ℕ))\n  parts_sum := by\n    simp only [Multiset.sum_cons, Multiset.sum_replicate, nsmul_eq_mul, mul_one, Nat.cast_id]\n    omega\n\n/-- The exact degrees and strict ordering of the two leading classes. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 2 ≤ n) (s : ℕ), 1 ≤ s →\n    TensorHighTemperature.degree s (TensorHighTemperature.identity n) = (n : ℚ) ^ s ∧\n    TensorHighTemperature.degree s (TensorHighTemperature.transposition n hn) =\n      ((n : ℚ) ^ s + ((n - 2 : ℕ) : ℚ) ^ s) / 2 ∧\n    TensorHighTemperature.degree s (TensorHighTemperature.transposition n hn) <\n      TensorHighTemperature.degree s (TensorHighTemperature.identity n) ∧\n    ∀ p : Nat.Partition n,\n      p ≠ TensorHighTemperature.identity n → p ≠ TensorHighTemperature.transposition n hn →\n      TensorHighTemperature.degree s p <\n        TensorHighTemperature.degree s (TensorHighTemperature.transposition n hn)\n",
+    "state": "preparing",
+    "target_digest": "c55bb300a6c7dc009a69b2849bd3ace32e4f7057047dd5b6f004462a95971dbd"
+  },
+  "target_id": "proposition"
+}
